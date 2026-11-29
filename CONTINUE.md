@@ -22,12 +22,15 @@ Working handoff for the next session. Keep it synchronized with live branches, p
 - Do not merge, release, publish, tag, or update a consumer's pinned dependency without explicit owner authorization.
 - Cloud sessions use the personal **Motion-UI** environment (Android SDK preinstalled; Gradle limited to one worker to avoid proxy rate limits).
 
-## State (2026-11-28)
+## State (2026-11-29)
 
-`main` is at `667fd70` (full SHA: `667fd705ff4dab4124579c2828d1cc1e3cfc18ad`). There are **no open pull requests**.
+`main` is at `667fd70` (full SHA: `667fd705ff4dab4124579c2828d1cc1e3cfc18ad`). Three pull requests are open: #33 (this documentation refresh), #34 (architecture audits), and #35 (finite-input validation).
 
 | PR | Work | State |
 |---|---|---|
+| #35 | M2-4 finite-input validation | Open; review follow-up fixes stiffness underflow; new commit `ef25f6f` awaits CI |
+| #34 | Architecture and runtime audits | Open; documentation-only; prior Build and PR hygiene checks passed |
+| #33 | Handoff and milestone status sync | Open; this PR refreshes its own stale handoff state |
 | #32 | Owner/agent collaboration rules | Merged; current `main` head |
 | #31 | Docs-only CI fast path and PR hygiene | Merged |
 | #30 | Handoff and README status sync | Merged |
@@ -47,10 +50,11 @@ PR #29 contains the AmbientClock cadence fix and JVM tests. The optional S8 fram
 
 ## Next steps
 
-1. **M1-1 / O3 — Opus 5.5:** design the smallest public toolbar API and produce an API document plus type sketch. Include B1 settle hand-off from current geometry and B3 same-pass measurement/placement. Respect the already-decided Q4 pointer tracking and Q5 direct far jumps. Do not implement the public API until the design is reviewed.
-2. **M2-4 and M2-5 — tier S:** Core finite-input validation and deterministic tests for currently untested public APIs. These can run alongside M1 and do not require a product decision.
-3. **S3 — tier S:** extract the five research/audit documents from `fix/mot03b-pointer-injection-scope` into a separate docs-only PR. Keep the PR consumer-neutral and do not bring over the unrelated Core or toolbar code.
-4. After O3, complete the API review gate, then implement M1-3 through M1-5 in a focused draft PR. Keep Motion Lab as a consumer of the public API.
+1. **M2-4 — tier S:** PR #35 contains finite-input validation. The review follow-up now rejects Float stiffness underflow and adds regression tests; wait for exact-head CI and review before treating M2-4 as complete.
+2. **M2-5 — tier S:** add deterministic tests for the remaining untested public Core APIs listed in the roadmap.
+3. **M1-1 / O3 — Opus 5.5:** design the smallest public toolbar API and produce an API document plus type sketch. Include B1 settle hand-off from current geometry and B3 same-pass measurement/placement. Respect the already-decided Q4 pointer tracking and Q5 direct far jumps. Do not implement the public API until the design is reviewed.
+4. **S3 — tier S:** extract the five research/audit documents from `fix/mot03b-pointer-injection-scope` into a separate docs-only PR. Keep the PR consumer-neutral and do not bring over the unrelated Core or toolbar code.
+5. After O3, complete the API review gate, then implement M1-3 through M1-5 in a focused draft PR. Keep Motion Lab as a consumer of the public API.
 
 No code change should be started for O3 by a tier-H/F agent: the repository policy reserves public API design for Opus. The owner has already decided Q1–Q6; no immediate product decision is blocking the next task.
 
@@ -61,7 +65,7 @@ Mechanical and easy to verify. Use Haiku 5.5, or ChatGPT Free for F-eligible tas
 | ID | Task | F-eligible | Status / done when |
 |---|---|---|---|
 | H1 | PR #26 verification description | Yes | **Done 2026-11-28.** Description-only update; exact run and review evidence recorded. |
-| H3 | Refresh state after each merge or close | Yes | **Done 2026-11-28.** State refreshed after #32; no open PRs. |
+| H3 | Refresh state after each merge or close | Yes | **Updated 2026-11-29.** State refreshed to include open PRs #33–#35 and their current review/CI state. |
 | H6 | Align README component list with framework overview | Yes | **Done 2026-11-28.** |
 | H7 | Correct #29 test comment and design-note CI status | No | **Done 2026-11-28** on #29; commit `7dcae66`. |
 | H8 | Inventory every remote branch, PR association and last commit date | Yes | **Done 2026-11-28.** Inventory reported to owner; no branches deleted. |

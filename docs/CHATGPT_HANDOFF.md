@@ -1,6 +1,6 @@
-# ChatGPT handoff — 2026-11-28
+# ChatGPT handoff — 2026-11-29
 
-**Current baseline:** `main` at `667fd705ff4dab4124579c2828d1cc1e3cfc18ad`. Last checked after PR #32 merged. There are no open pull requests. The latest required Build workflow passed on this exact SHA: [run #46158617816](https://github.com/INFORMATION89/Motion-UI/actions/runs/46158617816).
+**Current baseline:** `main` at `667fd705ff4dab4124579c2828d1cc1e3cfc18ad`. Three PRs are open: #33 (handoff/status sync), #34 (architecture audits), and #35 (M2-4 finite-input validation). The latest required Build workflow on `main` passed on this exact SHA: [run #46158617816](https://github.com/INFORMATION89/Motion-UI/actions/runs/46158617816). PR #35's review follow-up is on commit `ef25f6f` and awaits exact-head CI.
 
 Read [AGENTS.md](../AGENTS.md), [RULES.md](RULES.md), [CONTINUE.md](../CONTINUE.md), [AI_USAGE_POLICY.md](AI_USAGE_POLICY.md) and the [Opus review](reviews/OPUS_REVIEW_2026-11-28.md) before work. Finding IDs (A1, B4, etc.) refer to that review.
 
@@ -35,15 +35,15 @@ The old session prompts for S2 and S5 are superseded by the merged PRs; do not r
 | ID | Task | Status |
 |---|---|---|
 | O1 | Cross-repository CI/documentation audit from the closed #15 brief | Pending; this repository-only review did not cover the other repositories. |
-| O3 / M1-1 | Design the smallest public toolbar API. Resolve B1 settle hand-off and B3 same-pass measurement/placement. Produce an API document and type sketch. | **Next.** Public API design must remain with Opus. |
+| O3 / M1-1 | Design the smallest public toolbar API. Resolve B1 settle hand-off and B3 same-pass measurement/placement. Produce an API document and type sketch. | Pending. Public API design must remain with Opus. |
 
 ### Tier S — Sonnet or balanced coding model
 
 | ID | Task | Status |
 |---|---|---|
 | S3 | Extract the five research/audit docs from `fix/mot03b-pointer-injection-scope` into a separate docs-only PR; scrub consumer names and leave unrelated code behind. | Pending. |
-| M2-4 | Add finite-input validation and failing-first tests for MotionSpring, DialScale, EdgeBand and MorphStyle; consolidate internal `requireFinite`. | Ready; can run alongside M1. |
-| M2-5 | Add deterministic tests for the currently untested public Core APIs listed in [the roadmap](MOTION_ROADMAP.md). | Ready; can run alongside M1. |
+| M2-4 | Add finite-input validation and failing-first tests for MotionSpring, DialScale, EdgeBand and MorphStyle; consolidate internal `requireFinite`. | Implemented in PR #35; review follow-up for stiffness underflow is committed as `ef25f6f`; exact-head CI pending. |
+| M2-5 | Add deterministic tests for the currently untested public Core APIs listed in [the roadmap](MOTION_ROADMAP.md). | Next Core task after M2-4 review/CI is green; can run alongside M1. |
 | S8 | Optional assertion that AmbientClock actually skips frames while running. | Optional; not a blocker. |
 
 ### Tier F — ChatGPT Free
