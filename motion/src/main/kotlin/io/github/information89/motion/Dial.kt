@@ -69,6 +69,12 @@ data class DialScale(
     val snaps: Boolean = true,
 ) {
     init {
+        requireFinite(min, "min")
+        requireFinite(max, "max")
+        requireFinite(step, "step")
+        requireFinite(visibleSpan, "visibleSpan")
+        val range = max - min
+        requireFinite(range, "range")
         require(max > min && step > 0f && majorEvery >= 1 && visibleSpan > 0f)
     }
 

@@ -33,7 +33,9 @@ import kotlin.math.sqrt
 @Immutable
 data class MotionSpring(val response: Float, val damping: Float) {
     init {
+        requireFinite(response, "response")
         require(response > 0f) { "response must be > 0" }
+        requireFinite(damping, "damping")
         require(damping > 0f) { "damping must be > 0" }
     }
 
@@ -48,11 +50,21 @@ data class MotionSpring(val response: Float, val damping: Float) {
 
     companion object {
         fun stiffnessFor(response: Float): Float {
+            requireFinite(response, "response")
+            require(response > 0f) { "response must be > 0" }
             val omega = 2f * PI.toFloat() / response
-            return omega * omega
+            val stiffness = omega * omega
+            requireFinite(stiffness, "stiffness")
+            return stiffness
         }
 
-        fun responseFor(stiffness: Float): Float = 2f * PI.toFloat() / sqrt(stiffness)
+        fun responseFor(stiffness: Float): Float {
+            requireFinite(stiffness, "stiffness")
+            require(stiffness > 0f) { "stiffness must be > 0" }
+            val response = 2f * PI.toFloat() / sqrt(stiffness)
+            requireFinite(response, "response")
+            return response
+        }
 
         /** The same spring as Compose's `spring(dampingRatio, stiffness)`. */
         fun fromCompose(dampingRatio: Float, stiffness: Float) = MotionSpring(responseFor(stiffness), dampingRatio)

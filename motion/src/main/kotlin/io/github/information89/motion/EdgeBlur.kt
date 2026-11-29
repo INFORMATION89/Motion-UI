@@ -59,7 +59,15 @@ data class EdgeBand(
     val fadeAlpha: Float = 1f,
     val fadeLength: Float = 1f,
     val fadeOut: Boolean = false,
-)
+) {
+    init {
+        requireFinite(size.value, "size")
+        requireFinite(hold.value, "hold")
+        requireFinite(blur.value, "blur")
+        requireFinite(fadeAlpha, "fadeAlpha")
+        requireFinite(fadeLength, "fadeLength")
+    }
+}
 
 private enum class Side { Top, Bottom, Start, End }
 
