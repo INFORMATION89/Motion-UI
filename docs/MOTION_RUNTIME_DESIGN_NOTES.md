@@ -1,50 +1,40 @@
 # Motion Runtime Design Notes
 
-**Date:** 2026-11-27  
-**Branch:** `claude/dazzling-galileo-v4bahp` (PR for task S2)  
-**Baseline:** `51420fdbb117ddfb8738263cf428b85e197a7719` (`main`)  
-**Status:** ambient-clock implementation (§1, §5) built and unit-tested at `344c02d`: `./gradlew --no-daemon --max-workers=1 spotlessCheck :motion:testDebugUnitTest :motion:assembleRelease :motion-ui:testDebugUnitTest :motion-lab:assembleDebug` passed (72 `:motion` JVM tests, 0 failures). CI run #226 passed on `370081c`, whose code is the same as `344c02d`. Not run: instrumentation, emulator, and device. §2–§4 remain design only, with no implementation.
+**Updated:** 2026-11-28  
+**Current baseline:** `main` at `667fd705ff4dab4124579c2828d1cc1e3cfc18ad`.  
+**Status:** the AmbientClock implementation and eight deterministic JVM ticker tests were merged in PR #29. The implementation batch's CI run #226 passed on `370081c`; the later code-bearing main push after PR #26 passed Build run [#46157174787](https://github.com/INFORMATION89/Motion-UI/actions/runs/46157174787) on `109b4e3`. The latest main run [#46158617816](https://github.com/INFORMATION89/Motion-UI/actions/runs/46158617816) was documentation-only and skipped Gradle steps. No emulator, physical-device, TalkBack, or haptics result is claimed. Sections §2–§4 remain design only, with no implementation.
 
-## 1. Ambient clock: frame scheduling is not actually paused
+## 1. Ambient clock: inactive state suspends frame requests
 
 Source: `motion/src/main/kotlin/io/github/information89/motion/AmbientClock.kt`.
 
-The current loop requests `withFrameNanos` continuously while the lifecycle is RESUMED. It checks the latest `running` predicate inside every frame callback and only writes the returned state when the predicate is true and the FPS interval has elapsed.
+The original implementation requested a frame callback on every display frame while the lifecycle was RESUMED, even when `running` was false. PR #29 corrected this: the ticker now observes the active predicate and cancels its frame loop while inactive.
 
-Consequences:
+### Delivered behavior
 
-- `running = false` suppresses state writes, but the coroutine still receives a callback every display frame.
-- `fps` caps state updates, not frame callback scheduling. At 30 FPS on a 120 Hz display, the loop still wakes for the intervening display frames.
-- The documentation's "paused while unseen" wording is stronger than the implementation. It pauses value updates, not the frame loop itself.
+- `snapshotFlow { running() }` observes the predicate and `collectLatest` cancels the active ticker immediately when it becomes false.
+- `running` must read Compose snapshot state. A plain mutable variable or other non-snapshot source will not notify the ticker when it changes. The lambda itself may be replaced on recomposition; `rememberUpdatedState` keeps the latest lambda.
+- Active ticks run in `withFrameNanos` and are gated by frame timestamps, within a 1 ms tolerance of the requested interval.
+- A cancellable timer wakes shortly before the next eligible frame and only avoids requesting frames that would be skipped; it never lengthens the period.
+- The previous tick timestamp is retained across inactive/active transitions so rapid toggling cannot exceed the configured cap.
+- The public `rememberAmbientClock(fps, running)` signature, 1–120 FPS clamp, wall-clock time source, and `RESUMED` lifecycle boundary are preserved.
 
-This is a concrete efficiency/documentation mismatch, not a correctness failure in the returned time value.
+The earlier delay-per-frame implementation stacked its delay on top of the next vsync wait and delivered about 20 fps for a 30 fps request at 60 Hz, 24 fps at 120 Hz, and 30 fps for a 60 fps request at 60 Hz. The timestamp-gated implementation restores the requested cadence to within one display frame.
 
-### Recommended implementation direction
+### Regression coverage
 
-Use an event-driven active/inactive boundary rather than polling the predicate on every display frame:
+Eight deterministic JVM tests in `motion/src/test/kotlin/io/github/information89/motion/AmbientClockTickerTest.kt` cover:
 
-1. Observe changes to the supplied Compose-state-backed `running` predicate.
-2. When inactive, suspend the frame loop entirely.
-3. When active, schedule updates at the requested cadence, aligning each emitted update to a display frame.
-4. Keep the existing RESUMED lifecycle boundary; leaving RESUMED must cancel the active loop and re-entering it must resume from wall-clock time.
-5. Keep `rememberUpdatedState` or an equivalent latest-lambda mechanism so changing the predicate does not require restarting the whole composable effect.
-6. Validate `fps` bounds and preserve the existing 1–120 clamp unless the public contract is deliberately revised.
+- Inactive state requests no frames.
+- Snapshot-state activation starts the ticker; deactivation cancels a pending frame.
+- 30 fps produces 30 ± 1 ticks per virtual second at 60 Hz and 120 Hz.
+- 60 fps produces 60 ± 1 ticks per virtual second at 60 Hz.
+- Rapid true/false/true toggling does not exceed the configured cap.
+- A replaced `running` lambda is honored.
 
-Implementation observes the predicate with `snapshotFlow` + `collectLatest` and cancels the active ticker immediately when it becomes false. Ticks run in `withFrameNanos` and are gated on frame timestamps (`now - last >= interval - 1 ms`); `last` is kept across activations so rapid toggling cannot exceed the cap. A cancellable timer sleeps for the time left until the next tick minus one observed frame period and 2 ms slack (floored at 0), so it only avoids waking for frames that would be skipped and never lengthens the period. The composable retains ``rememberUpdatedState` and the existing `RESUMED` lifecycle boundary. No dependency or public API is added. `running` must read Compose snapshot state; this is documented in the KDoc and called out as a consumer-visible change.
+The tests use a manual `MonotonicFrameClock` and coroutine virtual time; they do not use wall-clock sleeps.
 
-An earlier iteration (`delay(ceil(interval))` after every frame) stacked the delay on the wait for the next vsync and delivered about 20 fps for a 30 fps request at 60 Hz, 24 fps at 120 Hz, and 30 fps for a 60 fps request at 60 Hz. The cadence tests below fail against that loop and pass against this one.
-
-### Required regression evidence before implementation
-
-- Inactive state produces no further clock updates and no active frame loop.
-- Switching inactive → active resumes without waiting for an unrelated recomposition.
-- Switching active → inactive cancels the active loop.
-- FPS pacing emits no faster than the configured cap while aligning emitted values to frame time.
-- Lifecycle STOP/RESUME cancels and restarts the loop without duplicate collectors.
-- The returned value resumes from current wall-clock phase, not stale accumulated elapsed time.
-- A replaced `running` lambda is honored without stale captures.
-
-Use a controllable frame clock and Compose snapshot state. No sleeps or real-time timing assertions.
+Still not covered: lifecycle STOP/RESUME integration and wall-clock phase after resume, which require a Compose host. Instrumentation, emulator, device, TalkBack, and physical haptics are not claimed by these JVM tests.
 
 ## 2. System motion preferences: keep Android observation internal
 
@@ -99,7 +89,7 @@ No public API, dependency, component, platform target, consumer, CI workflow, or
 
 ## 5. Implementation progress — ambient clock
 
-Built at `344c02d` (JVM tests in `motion/src/test/kotlin/io/github/information89/motion/AmbientClockTickerTest.kt`, JUnit 5, no new dependencies or instrumentation setup):
+Merged in PR #29 (implementation originated at `344c02d`; JVM tests in `motion/src/test/kotlin/io/github/information89/motion/AmbientClockTickerTest.kt`, JUnit 5, no new dependencies or instrumentation setup):
 
 - inactive state requests no frames; state-driven activation; deactivation cancels the pending request;
 - cadence on a virtual-time vsync clock: 30 fps on 60 Hz and 120 Hz → 30 ± 1 ticks per second; 60 fps on 60 Hz → 60 ± 1;
@@ -108,4 +98,4 @@ Built at `344c02d` (JVM tests in `motion/src/test/kotlin/io/github/information89
 
 Cadence result before the fix (the earlier delay-per-frame loop): 20, 24 and 30 ticks per second respectively, and the toggling test failed. After the fix all eight tests pass.
 
-Still not covered: lifecycle STOP/RESUME integration and wall-clock phase after resume (they live in `rememberAmbientClock`, which needs a Compose host). No instrumentation, emulator, device, or CI result is claimed here.
+Still not covered: lifecycle STOP/RESUME integration and wall-clock phase after resume (they live in `rememberAmbientClock`, which needs a Compose host). No instrumentation, emulator, device, TalkBack, or physical-haptics result is claimed here.
