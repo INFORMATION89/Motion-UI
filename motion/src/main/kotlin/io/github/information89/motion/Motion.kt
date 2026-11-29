@@ -37,6 +37,8 @@ data class MotionSpring(val response: Float, val damping: Float) {
         require(response > 0f) { "response must be > 0" }
         requireFinite(damping, "damping")
         require(damping > 0f) { "damping must be > 0" }
+        // Reject responses whose finite mathematical stiffness underflows to zero in Float.
+        stiffnessFor(response)
     }
 
     /** Compose stiffness for this spring (mass 1). */
@@ -55,6 +57,7 @@ data class MotionSpring(val response: Float, val damping: Float) {
             val omega = 2f * PI.toFloat() / response
             val stiffness = omega * omega
             requireFinite(stiffness, "stiffness")
+            require(stiffness > 0f) { "stiffness must be > 0 at Float precision" }
             return stiffness
         }
 

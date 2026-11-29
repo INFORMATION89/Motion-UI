@@ -28,6 +28,8 @@ class FiniteInputValidationTest {
         assertThrows(IllegalArgumentException::class.java) { MotionSpring(0.4f, Float.NaN) }
         assertThrows(IllegalArgumentException::class.java) { MotionSpring.stiffnessFor(Float.NaN) }
         assertThrows(IllegalArgumentException::class.java) { MotionSpring.stiffnessFor(Float.MIN_VALUE) }
+        assertThrows(IllegalArgumentException::class.java) { MotionSpring.stiffnessFor(Float.MAX_VALUE) }
+        assertThrows(IllegalArgumentException::class.java) { MotionSpring(Float.MAX_VALUE, 1f) }
         assertThrows(IllegalArgumentException::class.java) { MotionSpring.responseFor(Float.POSITIVE_INFINITY) }
     }
 
