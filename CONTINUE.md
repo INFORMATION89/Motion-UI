@@ -65,7 +65,7 @@ Mechanical and easy to verify. Use Haiku 5.5, or ChatGPT Free for F-eligible tas
 | H6 | Align README component list with framework overview | Yes | **Done 2026-11-28.** |
 | H7 | Correct #29 test comment and design-note CI status | No | **Done 2026-11-28** on #29; commit `7dcae66`. |
 | H8 | Inventory every remote branch, PR association and last commit date | Yes | **Done 2026-11-28.** Inventory reported to owner; no branches deleted. |
-| H9 | Audit #28 documentation links, policy section references and cited task IDs | Yes | Pending; report only. |
+| H9 | Audit #28 documentation links, policy section references and cited task IDs | Yes | **Done 2026-11-28.** Checked all 13 changed files: no broken relative links, missing policy section references or missing task IDs. |
 
 ## Deferred validation
 
