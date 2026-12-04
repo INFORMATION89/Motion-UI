@@ -48,6 +48,12 @@ data class MorphStyle(
     /** How much of the app-supplied material shows (0 none … 1 full), e.g. a frosted glass. */
     val material: Float = 0f,
 ) {
+    init {
+        requireFinite(borderWidth.value, "borderWidth")
+        requireFinite(shadow.value, "shadow")
+        requireFinite(material, "material")
+    }
+
     companion object {
         /** No fill, outline, shadow or material. */
         val None = MorphStyle()

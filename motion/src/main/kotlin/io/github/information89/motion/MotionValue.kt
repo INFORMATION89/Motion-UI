@@ -33,10 +33,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
-private fun requireFinite(value: Float, name: String) {
-    require(value.isFinite()) { "$name must be finite" }
-}
-
 private fun requireNonNegativeFinite(value: Float, name: String) {
     requireFinite(value, name)
     require(value >= 0f) { "$name must be non-negative" }

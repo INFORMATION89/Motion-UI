@@ -19,10 +19,6 @@ package io.github.information89.motion
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
-private fun requireFinite(value: Float, name: String) {
-    require(value.isFinite()) { "$name must be finite" }
-}
-
 private fun requireDeceleration(value: Float) {
     require(value.isFinite() && value > 0f && value < 1f) {
         "deceleration must be finite and in the range (0, 1)"
