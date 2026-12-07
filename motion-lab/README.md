@@ -1,5 +1,7 @@
 # Motion Lab
 
+> **Retained research reference.** Under the [framework freeze](../docs/FRAMEWORK_FREEZE.md), the Lab may be repurposed for scoped native-first experiments, but no new implementation or completion of the framework showcase is authorized.
+
 A standalone Android sample app for exploring the public Motion API. It is a standalone consumer of Motion Core and does not define the optional `:motion-ui` component library.
 
 ## Build and install

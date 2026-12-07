@@ -1,5 +1,7 @@
 # ChatGPT handoff — 2026-11-28
 
+> **Historical task queue — stopped 2026-12-07.** The [framework freeze](FRAMEWORK_FREEZE.md) supersedes these prompts. Do not resume the old audit, implementation sessions or roadmap tasks.
+
 **From:** Claude Code session (Opus review plus a Sonnet doc sync), branch `claude/determined-goodall-rap2d4`.
 **For:** ChatGPT / Codex. Pick the tool per the tool tiers in [AI usage policy](AI_USAGE_POLICY.md) §2:
 - **H** (Haiku): mechanical, easily verified work. **F-eligible** (ChatGPT Free) when Haiku is not used.

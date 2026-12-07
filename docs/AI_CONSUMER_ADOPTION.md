@@ -1,5 +1,7 @@
 # AI guide: planning Motion adoption in a consumer application
 
+> **Historical adoption guidance (2026-12-07):** New adoption of Motion as a general-purpose framework is discouraged under the [framework freeze](FRAMEWORK_FREEZE.md). Prefer native Compose, Material 3 and reviewed specialized libraries. Existing pinned consumers may migrate independently; the guidance below describes the retained implementation.
+
 ## Purpose
 
 Use this guide when an AI coding agent is asked to assess how an application should adopt Motion.

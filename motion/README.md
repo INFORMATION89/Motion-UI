@@ -1,5 +1,7 @@
 # :motion
 
+> **Frozen reference implementation.** New framework development and adoption are discouraged; see [the native-first decision](../docs/FRAMEWORK_FREEZE.md). The API below describes retained code.
+
 Motion is the reusable motion and interaction layer for Jetpack Compose apps. It provides spring-driven state, gesture mechanics, morphing behavior, and reusable interaction primitives without taking ownership of an app's visual design, screen structure, or domain logic.
 
 It is an independent library, not a general-purpose UI component kit. Use Compose and your preferred UI/design-system libraries for layout and components, then compose them with Motion for movement and interaction behavior.

@@ -1,5 +1,9 @@
 # Continue
 
+## Current handoff — framework frozen (2026-12-07)
+
+The owner approved [the native-first framework freeze](docs/FRAMEWORK_FREEZE.md). Stop the remaining audit and all old roadmap tasks. No implementation, release or routine CI work is queued. Preserve research and the existing Motion Lab; new Lab experiments or narrow maintenance require a separate owner request. At the pre-freeze baseline `f119245`, PRs #33, #34 and #35 were open; hold them without merging or closing. The following handoff is historical and must not be executed.
+
 Working handoff for the next session. Keep it in step with the actual branches, pull requests, CI results and next actions. Detailed task prompts live in [docs/CHATGPT_HANDOFF.md](docs/CHATGPT_HANDOFF.md); Haiku-tier tasks live here.
 
 **The owner is not a programmer.** Agents make technical decisions; ask the owner only product questions, in plain language with pros and cons. See "Working with the owner" in [AGENTS.md](AGENTS.md).

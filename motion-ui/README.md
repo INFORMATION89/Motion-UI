@@ -1,5 +1,7 @@
 # :motion-ui
 
+> **Frozen reference implementation.** No further component deliveries are planned; see [the framework freeze](../docs/FRAMEWORK_FREEZE.md).
+
 Motion UI is the optional Compose component layer built on Motion Core. It is intended for reusable, configurable UI building blocks, not app screens or a replacement for Material 3.
 
 ## Current API — MOT0.3A
