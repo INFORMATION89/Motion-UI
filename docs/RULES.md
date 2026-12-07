@@ -1,5 +1,7 @@
 # Motion project rules
 
+> **Active scope override (2026-12-07):** The [framework freeze](FRAMEWORK_FREEZE.md) supersedes any development or milestone authorization below. The engineering, provenance and quality rules remain applicable to any explicitly authorized future work. Native-first application implementation is preferred; no framework expansion is approved.
+
 These rules govern planning, implementation, review, and maintenance of Motion. They apply to the reusable framework and its development tools, not to any one consuming app. They supplement [AGENTS.md](../AGENTS.md) and the shared [AI Usage and Cost Policy](AI_USAGE_POLICY.md).
 
 The rules protect Motion's independence, reusable API, interaction quality, privacy, and engineering reliability. A task must not silently override them. If a proposed change conflicts with an agreed product boundary, public contract, privacy requirement, or platform commitment, stop and bring the decision to the project owner.

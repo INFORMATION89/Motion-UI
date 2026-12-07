@@ -1,5 +1,7 @@
 # Motion
 
+> **Frozen since 2026-12-07.** Motion is preserved as a research and historical implementation reference. New framework development and the 1.0 roadmap are stopped. Prefer native Compose, Material 3 and reviewed specialized libraries in new application work. See the [owner-approved decision](docs/FRAMEWORK_FREEZE.md). The original architecture and integration instructions below describe the retained code, not a recommendation for new adoption.
+
 An independent motion and interaction framework for Jetpack Compose apps.
 
 Motion provides reusable motion behavior: spring-driven state, interruptible animations, gesture-to-animation handoff, elastic boundaries, morphing surfaces, and interaction primitives. It is designed to be used by different apps without depending on their screens, themes, or business logic.

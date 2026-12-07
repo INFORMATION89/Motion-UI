@@ -1,5 +1,9 @@
 # Repository instructions for AI agents
 
+## Active project freeze (2026-12-07)
+
+The owner approved the [framework freeze and native-first direction](docs/FRAMEWORK_FREEZE.md). This is the controlling instruction and supersedes all older milestones, task queues and routine merge permissions below. Preserve code and research; do not implement, audit further, merge old work, run routine CI or publish releases without explicit owner authorization. Do not resume the framework from a generic continuation request. Motion Lab is retained as a research reference; new experiments require a scoped request. Keep this repository consumer-neutral.
+
 Read this file and [project rules](docs/RULES.md) before making changes. Then read [README.md](README.md), [the framework overview](docs/FRAMEWORK_OVERVIEW.md), [platform support](docs/PLATFORM_SUPPORT.md), [the consumer adoption guide](docs/AI_CONSUMER_ADOPTION.md), [legacy prototype disposition](docs/LEGACY_PROTOTYPE_DISPOSITION.md), [motion principles](docs/MOTION.md), and the relevant implementation or design documents under `docs/`.
 
 ## Working with the owner

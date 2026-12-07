@@ -1,5 +1,7 @@
 # Motion roadmap to 1.0
 
+> **Historical roadmap — stopped 2026-12-07.** All unfinished milestones and owner-decision queues below are inactive under the [framework freeze](FRAMEWORK_FREEZE.md). There is no active 1.0 delivery commitment; do not implement or spend CI on this roadmap without a new owner decision.
+
 **Recorded:** 2026-11-28, after a code audit of `main` (`51420fd`) and the open PRs #26, #28 and #29.
 **Authority:** subordinate to [AGENTS.md](../AGENTS.md), [RULES.md](RULES.md) and [MOTION.md](MOTION.md). Each milestone still needs its own scoped contract and owner approval before code, as `AGENTS.md` requires. This roadmap is the sequence, not the approval.
 **Task routing:** tiers O/S/H/F per [AI_USAGE_POLICY.md](AI_USAGE_POLICY.md) §2. Live task status is in [CONTINUE.md](../CONTINUE.md); ready-made prompts are in [CHATGPT_HANDOFF.md](CHATGPT_HANDOFF.md).
