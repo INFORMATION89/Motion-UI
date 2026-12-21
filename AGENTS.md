@@ -109,3 +109,7 @@ Repository-specific rules in this file supplement the shared policy; they do not
 - Keep context focused, reuse valid evidence, and stop repetitive or unproductive agent/tool loops.
 - Attribute AI work in the PR's "Tool and tier" section with a simple model label (Opus 5.5, Sonnet 5.5, Haiku 5.5, ChatGPT Free); commit trailers only when truly necessary. See "AI attribution" in [the policy](docs/AI_USAGE_POLICY.md).
 - If the active tool or model has a guide under [docs/agent-guides/](docs/agent-guides/), read it as supplementary advice; it never overrides the policy or this file.
+
+## Writing
+
+Before writing any prose (README, docs, comments, commit messages, PR descriptions, app text), read [docs/WRITING.md](docs/WRITING.md) and follow it. A README follows [docs/README_TEMPLATE.md](docs/README_TEMPLATE.md). Both files are copies from INFORMATION89/writing-guide; change them there, not here.
