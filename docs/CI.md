@@ -40,7 +40,7 @@ The workflow is triggered by every push to an open pull-request branch and every
 
 Keep the required workflow unchanged and control run volume through the development process: batch related changes, publish one atomic multi-file commit per coherent batch, and inspect the resulting workflow before making another push. Do not use one GitHub Contents API write per file for a multi-file change, because each write creates a separate commit. Do not use skip-CI markers on code commits (the PR hygiene check rejects them) and do not add workflow-level `paths` filters: a workflow that never starts can leave a required check pending. The docs-only fast path above uses job-level conditions instead, which was verified against branch protection: the required `build` check always reports, and skipped jobs count as passing.
 
-See [AI Usage and Cost Policy](AI_USAGE_POLICY.md#7-cost-aware-verification-and-ci) and [repository agent instructions](../AGENTS.md#cost-aware-verification) for the mandatory run budget, failure diagnosis, and approval rules. Cancelled workflow counts do not establish billable minutes or monetary cost.
+See [AI Usage and Cost Policy](AI_USAGE_POLICY.md#8-cost-aware-verification-and-ci) and [repository agent instructions](../AGENTS.md#testing) for the mandatory run budget, failure diagnosis, and approval rules. Cancelled workflow counts do not establish billable minutes or monetary cost.
 
 ## Gradle performance settings
 
