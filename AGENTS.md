@@ -94,7 +94,7 @@ The following remain outside the completed MOT0.2 scope and require separate pla
 
 - Work on a focused branch and use a pull request; do not push development work directly to `main`.
 - Keep related changes together and commits understandable.
-- For any future milestone, keep implementation PRs in draft until their acceptance criteria are covered and the complete required CI workflow passes on the exact final branch head.
+- For any future milestone, keep implementation PRs in draft until their acceptance criteria are covered. Merge only after the complete required CI workflow passes on the exact final branch head.
 - Do not merge, release, publish, tag, or bump a consuming app's submodule unless explicitly requested.
 - Update `CONTINUE.md`, implementation plans, and PR descriptions when branch state or remaining work materially changes.
 
@@ -109,6 +109,28 @@ Repository-specific rules in this file supplement the shared policy; they do not
 - Keep context focused, reuse valid evidence, and stop repetitive or unproductive agent/tool loops.
 - Attribute AI work in the PR's "Tool and tier" section with a simple model label (Opus 5.5, Sonnet 5.5, Haiku 5.5, ChatGPT Free); commit trailers only when truly necessary. See "AI attribution" in [the policy](docs/AI_USAGE_POLICY.md).
 - If the active tool or model has a guide under [docs/agent-guides/](docs/agent-guides/), read it as supplementary advice; it never overrides the policy or this file.
+
+## Skills
+
+The owner's skills are on their computer, not in this repo. Before a task, check your session's skill list and run the one that fits, even if the owner doesn't name it.
+
+| When | Skill |
+|---|---|
+| The owner says "catch up", or returns to an old thread | `catch-up` |
+| Opening a pull request | `file-pr` |
+| The owner asks you to watch a pull request | `babysit-pr` |
+| An old pull request has to fit today's `main` | `modernize` |
+| Writing any comment on GitHub | `leaving-pr-comments` |
+| Looking over a screen or mockup before the owner sees it | `nudge` |
+
+Run each skill as written, with these settings for this repo:
+
+- **Ask the owner first** before a force push, closing a pull request or issue, or deleting a branch. Where a skill would rebase a pushed branch, merge `main` into it instead.
+- `file-pr`: open finished work as ready for review. Use a draft only while work is unfinished. Fill in every section of the PR template (CI checks it), open Summary with the problem, and name the model and tool under Tool and tier.
+- `babysit-pr`: run `pr-wait` with `--until green`, because the default waits for a review bot this repo doesn't have. This is the allowed way to wait for CI. If the pull request has no checks, don't start it: look once and report. Put its fixes in one push.
+- `nudge` gives an opinion. It doesn't replace the owner's decision or an approved design.
+- While the [freeze](docs/FRAMEWORK_FREEZE.md) holds, `catch-up` and `modernize` stop at their report. "Catch up" doesn't lift the freeze.
+- If a skill isn't in your list, follow this file and carry on.
 
 ## Writing
 
